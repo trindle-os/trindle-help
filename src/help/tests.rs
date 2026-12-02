@@ -3,7 +3,7 @@
 use super::*;
 
 fn docs() -> Vec<Doc> {
-    pages::all()
+    pages::all(false)
 }
 
 #[test]
@@ -121,7 +121,7 @@ fn the_help_window_draws_only_pairs_the_table_holds() {
 }
 
 fn sample() -> Vec<Doc> {
-    pages::parse_all("\u{1e}sample\n---\ntitle: Sample\n---\n\n## Part\nQuestions: a; b; c\n\nOpen words.\n\n:::expert\nTechnical words.\n\n- one\n- two\n:::\n\nAfter words.\n")
+    pages::parse_all("\u{1e}sample\n---\ntitle: Sample\n---\n\n## Part\nQuestions: a; b; c\n\nOpen words.\n\n:::expert\nTechnical words.\n\n- one\n- two\n:::\n\nAfter words.\n", false)
 }
 
 #[test]
@@ -341,4 +341,16 @@ fn every_picture_the_pages_name_can_be_drawn_and_a_drawing_shows_its_words() {
     let steps = svg::draw(pages::image_bytes("install-steps.svg").unwrap(), PICTURE_MOST).unwrap().to_rgba8();
     let words = steps.pixels().filter(|p| p.0[..3] == [0xe8, 0xed, 0xf5]).count();
     assert!(words > 500, "the words of the drawing are not drawn: {words} pixels");
+}
+
+#[test]
+fn an_expert_area_never_holds_the_steps_that_put_a_fault_right() {
+    for d in docs() {
+        for p in &d.parts {
+            let steps = |blocks: &[Block]| blocks.iter().any(|b| b.kind == BlockKind::Steps);
+            let says_fix = |blocks: &[Block]| blocks.iter().any(|b| b.kind == BlockKind::Paragraph && b.lines.join(" ").starts_with("Steps to fix it"));
+            assert!(!says_fix(&p.expert), "{}#{}: the steps to fix it are behind the experts button", d.id, p.id);
+            assert!(!steps(&p.expert) || steps(&p.blocks), "{}#{}: the only numbered steps are behind the experts button", d.id, p.id);
+        }
+    }
 }

@@ -5,7 +5,7 @@
 help-title = Trợ giúp
 
 # The hint in the search box, and what it is called to a screen reader.
-help-search = Tìm kiếm hoặc đặt câu hỏi
+help-search = Tìm trong Trợ giúp
 
 # The hint on the button that goes back to the section read before.
 help-back = Quay lại
@@ -35,7 +35,7 @@ help-sections =
 # The name of a page's first section in the list down the side, the words before its first heading.
 help-overview = Tổng quan
 # What the list of a page's sections is called, down the side of the page, to a screen reader.
-help-in-this-page = Trong trang này
+help-in-this-page = Các phần
 # The heading over the answers to a search, down the side.
 help-answers = Câu trả lời
 # A picture shown as its caption. $caption is the words under the picture.
@@ -45,9 +45,9 @@ help-picture = Hình: { $caption }
 help-expert = Thêm chi tiết cho người dùng nâng cao
 
 # The tip of that button while the area is shut, and while it is open.
-help-expert-open = Hiện chi tiết cho người dùng nâng cao
+help-expert-open = Hiện
 
-help-expert-shut = Ẩn chi tiết cho người dùng nâng cao
+help-expert-shut = Ẩn
 
 # The tip of the round button that brings back the whole of Help after a More opened one answer.
 help-all = Toàn bộ Trợ giúp

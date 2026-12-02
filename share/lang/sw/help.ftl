@@ -4,7 +4,7 @@
 help-title = Msaada
 
 # The hint in the search box, and what it is called to a screen reader.
-help-search = Tafuta au uliza swali
+help-search = Tafuta kwenye Msaada
 
 # The hint on the button that goes back to the section read before.
 help-back = Rudi
@@ -34,7 +34,7 @@ help-sections =
 # The name of a page's first section in the list down the side, the words before its first heading.
 help-overview = Muhtasari
 # What the list of a page's sections is called, down the side of the page, to a screen reader.
-help-in-this-page = Katika ukurasa huu
+help-in-this-page = Sehemu
 # The heading over the answers to a search, down the side.
 help-answers = Majibu
 # A picture shown as its caption. $caption is the words under the picture.
@@ -44,9 +44,9 @@ help-picture = Picha: { $caption }
 help-expert = Maelezo zaidi kwa wataalamu
 
 # The tip of that button while the area is shut, and while it is open.
-help-expert-open = Onyesha maelezo ya wataalamu
+help-expert-open = Onyesha
 
-help-expert-shut = Ficha maelezo ya wataalamu
+help-expert-shut = Ficha
 
 # The tip of the round button that brings back the whole of Help after a More opened one answer.
 help-all = Msaada wote

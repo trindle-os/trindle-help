@@ -1019,6 +1019,26 @@ fn merge_meta(en: &HashMap<String, String>, tr: &HashMap<String, String>, slug: 
     meta
 }
 
+/// A page's text for the website, which shows the ring: Help's pages keep the words for the bar between
+/// `<!-- bar -->` and `<!-- both -->` lines, and src/help/pages.rs reads them the same way.
+fn for_the_ring(text: &str) -> String {
+    let mut bar = false;
+    let mut out = String::with_capacity(text.len());
+    for line in text.lines() {
+        match line.trim() {
+            "<!-- ring -->" => bar = false,
+            "<!-- bar -->" => bar = true,
+            "<!-- both -->" => bar = false,
+            _ if !bar => {
+                out.push_str(line);
+                out.push('\n');
+            }
+            _ => {}
+        }
+    }
+    out
+}
+
 fn load_pages(p: &Paths, notes: &mut Vec<String>) -> Vec<Page> {
     let mut files: Vec<PathBuf> = fs::read_dir(&p.content)
         .expect("site/content")
@@ -1030,13 +1050,13 @@ fn load_pages(p: &Paths, notes: &mut Vec<String>) -> Vec<Page> {
     let mut pages = Vec::new();
     for f in files {
         let slug = f.file_stem().unwrap().to_str().unwrap();
-        let (mut meta, mut body) = front(&read(&f));
+        let (mut meta, mut body) = front(&for_the_ring(&read(&f)));
         if let Some(dir) = &p.overlay {
             let tf = dir.join(f.file_name().unwrap());
             if !tf.is_file() {
                 notes.push(format!("{slug}: no translated page, English used"));
             } else {
-                match fs::read_to_string(&tf).ok().and_then(|t| try_front(&t.replace("\r\n", "\n"))) {
+                match fs::read_to_string(&tf).ok().and_then(|t| try_front(&for_the_ring(&t.replace("\r\n", "\n")))) {
                     Some((tm, tb)) => {
                         meta = merge_meta(&meta, &tm, slug, notes);
                         body = tb;
@@ -1141,7 +1161,7 @@ fn article(page: &Page, pages: &[Page]) -> String {
     let h2: Vec<&(usize, String, String)> = page.heads.iter().filter(|h| h.0 == 2).collect();
     if h2.len() >= 3 {
         let li: String = h2.iter().map(|(_, sid, t)| format!("<li><a href=\"#{}\">{}</a></li>", sid, inline(t, false))).collect();
-        let otp = esc(&word("On this page"));
+        let otp = esc(&word("Sections"));
         toc = format!("<nav class=\"toc\" aria-label=\"{otp}\"><h2>{otp}</h2><ul>{li}</ul></nav>");
     }
     let ordered: Vec<&Page> = GROUPS.iter().flat_map(|g| in_group(pages, g)).collect();
@@ -1173,21 +1193,21 @@ fn home(p: &Paths, pages: &[Page]) -> String {
         format!("<li><a class=\"card\" href=\"{}\"><h3>{}</h3><p>{}</p></a></li>", q.file, esc(&q.title), esc(text))
     };
     let start: String = [
-        card("getting-started", "Put Trindle on a computer and find your way round the first day."),
+        card("getting-started", "Put Trindle on a computer and find the way round on the first day."),
         card("quick-answers", "The twenty questions a new person asks first."),
         card("ring", "Everything lives in one circle. Learn how to open it."),
         card("apps", "Find, install, update and remove apps."),
-        card("folders", "Look after your files."),
+        card("folders", "Look after files."),
         card("settings", "Every setting, page by page."),
-        card("troubleshooting", "Something is wrong? Start here."),
+        card("troubleshooting", "Having a problem? Start here."),
     ]
     .concat();
     let more: String = [
         card("text", "Write and edit plain text and Markdown."),
-        card("lock-screen", "How the screen locks and how you get back in."),
-        card("drives", "See and change your drives, with a password every time."),
+        card("lock-screen", "How the screen locks and how to get back in."),
+        card("drives", "See and change drives, with a password every time."),
         card("flow", "One mouse and keyboard for two computers."),
-        card("report-a-problem", "Tell people what went wrong, and what is kept."),
+        card("report-a-problem", "Report a problem, and see what is kept."),
         card("features", "What makes Trindle different."),
         card("glossary", "Short answers to the words used here."),
     ]
@@ -1220,7 +1240,7 @@ fn search_page(pages: &[Page]) -> String {
     let main = format!(
         "<article>
 <h1>Search the help</h1>
-<p class=\"lede\" id=\"lede\">Type a few words. Results appear as you type.</p>
+<p class=\"lede\" id=\"lede\">Type a few words. Results appear while typing.</p>
 <form class=\"find big\" role=\"search\" action=\"search.html\" method=\"get\" id=\"sform\">
 <label for=\"sq\">Words to look for</label>
 <input id=\"sq\" name=\"q\" type=\"search\" autocomplete=\"off\" placeholder=\"Search, such as printer or Wi-Fi\">
@@ -1230,7 +1250,7 @@ fn search_page(pages: &[Page]) -> String {
 <ol id=\"results\" class=\"results\" aria-label=\"Search results\"></ol>
 <div id=\"all\">
 <h2>All pages</h2>
-<p>This is every page in the help. The search above needs JavaScript; this list works without it.</p>
+<p>Every page in the help is listed here. The search above needs JavaScript; the list works without it.</p>
 <ul class=\"plain\">{items}</ul>
 </div>
 </article>"
@@ -1243,7 +1263,7 @@ fn search_page(pages: &[Page]) -> String {
 
 fn not_found(pages: &[Page]) -> String {
     let main = "<article><h1>That page is not here</h1>
-<p class=\"lede\">The address may be old or mistyped. Search for what you wanted, or go back to the start.</p>
+<p class=\"lede\">The address may be old or mistyped. Search for the wanted page, or go back to the start.</p>
 <p><a class=\"button\" href=\"index.html\">Go to the start</a></p></article>";
     shell(&format!("{} - {}", word("Page not found"), word(SITE)), "404", pages, main, "Page not found.", "")
 }
@@ -1447,8 +1467,8 @@ fn check_reading(pages: &[Page]) -> (Vec<String>, String) {
             bad.push(format!("{}: describes a screen but has no picture or diagram", p.file));
         }
         for m in res(r"<figure>.*?(?:<figcaption>(.*?)</figcaption>)?</figure>").find_all(&p.body) {
-            if !m.grp(1).starts_with("What you will see") {
-                bad.push(format!("{}: a picture whose caption does not start with What you will see", p.file));
+            if !m.grp(1).starts_with("What the picture shows") {
+                bad.push(format!("{}: a picture whose caption does not start with What the picture shows", p.file));
             }
         }
         if sentence > MAX_SENTENCE {
@@ -1895,6 +1915,19 @@ mod tests {
 
     // A language's own pages are held to the same checks as English.
     #[test]
+    fn a_translation_never_moves_a_page_whatever_group_and_order_it_names() {
+        let en: HashMap<String, String> = [("title", "One"), ("summary", "First."), ("group", "Start"), ("order", "5")]
+            .iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+        for (group, order) in [("Reference", "99"), ("", ""), ("Anfang", "-1"), ("Start", "x")] {
+            let tr: HashMap<String, String> = [("title", "Un"), ("summary", "Premier."), ("group", group), ("order", order)]
+                .iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+            let meta = merge_meta(&en, &tr, "one", &mut Vec::new());
+            assert_eq!((meta["group"].as_str(), meta["order"].as_str()), ("Start", "5"), "group {group:?} order {order:?}");
+            assert_eq!((meta["title"].as_str(), meta["summary"].as_str()), ("Un", "Premier."));
+        }
+    }
+
+    #[test]
     fn a_translated_page_with_a_fault_is_found() {
         let (mut p, cwd) = site("faults");
         p.content = cwd.join("site/content");
@@ -1907,6 +1940,13 @@ mod tests {
         let bad = language_faults("fr", &p, &pages);
         assert!(bad.iter().all(|b| b.starts_with("fr: ")));
         assert!(bad.iter().any(|b| b.contains("ring.html") && b.contains("picture")), "{bad:?}");
+    }
+
+    #[test]
+    fn the_website_shows_the_rings_words_and_never_the_bars() {
+        let text = "all one\n<!-- ring -->\nring words\n<!-- bar -->\nbar words\n<!-- both -->\nall two\n";
+        assert_eq!(for_the_ring(text), "all one\nring words\nall two\n");
+        assert_eq!(for_the_ring("a\n<!-- bar -->\nonly bar\n<!-- both -->\nb\n"), "a\nb\n");
     }
 
     #[test]

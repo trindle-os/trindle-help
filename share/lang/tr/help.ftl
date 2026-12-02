@@ -5,7 +5,7 @@
 help-title = Yardım
 
 # The hint in the search box, and what it is called to a screen reader.
-help-search = Ara ya da bir soru sor
+help-search = Yardım'da ara
 
 # The hint on the button that goes back to the section read before.
 help-back = Geri
@@ -36,7 +36,7 @@ help-sections =
 # The name of a page's first section in the list down the side, the words before its first heading.
 help-overview = Genel bakış
 # What the list of a page's sections is called, down the side of the page, to a screen reader.
-help-in-this-page = Bu sayfada
+help-in-this-page = Bölümler
 # The heading over the answers to a search, down the side.
 help-answers = Yanıtlar
 # A picture shown as its caption. $caption is the words under the picture.
@@ -46,9 +46,9 @@ help-picture = Resim: { $caption }
 help-expert = Uzmanlar için daha fazla ayrıntı
 
 # The tip of that button while the area is shut, and while it is open.
-help-expert-open = Uzmanlar için ayrıntıyı göster
+help-expert-open = Göster
 
-help-expert-shut = Uzmanlar için ayrıntıyı gizle
+help-expert-shut = Gizle
 
 # The tip of the round button that brings back the whole of Help after a More opened one answer.
 help-all = Tüm Yardım

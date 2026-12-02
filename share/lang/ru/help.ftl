@@ -4,7 +4,7 @@
 help-title = Справка
 
 # The hint in the search box, and what it is called to a screen reader.
-help-search = Найти или задать вопрос
+help-search = Поиск по справке
 
 # The hint on the button that goes back to the section read before.
 help-back = Назад
@@ -37,7 +37,7 @@ help-sections =
 # The name of a page's first section in the list down the side, the words before its first heading.
 help-overview = Обзор
 # What the list of a page's sections is called, down the side of the page, to a screen reader.
-help-in-this-page = На этой странице
+help-in-this-page = Разделы
 # The heading over the answers to a search, down the side.
 help-answers = Ответы
 # A picture shown as its caption. $caption is the words under the picture.
@@ -47,9 +47,9 @@ help-picture = Рисунок: { $caption }
 help-expert = Подробности для опытных
 
 # The tip of that button while the area is shut, and while it is open.
-help-expert-open = Показать подробности для опытных
+help-expert-open = Показать
 
-help-expert-shut = Скрыть подробности для опытных
+help-expert-shut = Скрыть
 
 # The tip of the round button that brings back the whole of Help after a More opened one answer.
 help-all = Вся справка

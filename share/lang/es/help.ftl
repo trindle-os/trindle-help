@@ -4,7 +4,7 @@
 help-title = Ayuda
 
 # The hint in the search box, and what it is called to a screen reader.
-help-search = Busca o haz una pregunta
+help-search = Buscar en la Ayuda
 
 # The hint on the button that goes back to the section read before.
 help-back = Atrás
@@ -35,7 +35,7 @@ help-sections =
 # The name of a page's first section in the list down the side, the words before its first heading.
 help-overview = Resumen
 # What the list of a page's sections is called, down the side of the page, to a screen reader.
-help-in-this-page = En esta página
+help-in-this-page = Secciones
 # The heading over the answers to a search, down the side.
 help-answers = Respuestas
 # A picture shown as its caption. $caption is the words under the picture.
@@ -45,9 +45,9 @@ help-picture = Imagen: { $caption }
 help-expert = Más detalles para expertos
 
 # The tip of that button while the area is shut, and while it is open.
-help-expert-open = Mostrar los detalles para expertos
+help-expert-open = Mostrar
 
-help-expert-shut = Ocultar los detalles para expertos
+help-expert-shut = Ocultar
 
 
 # The tip of the round button that brings back the whole of Help after a More opened one answer.

@@ -5,7 +5,7 @@
 help-title = المساعدة
 
 # The hint in the search box, and what it is called to a screen reader.
-help-search = ابحث أو اطرح سؤالًا
+help-search = البحث في المساعدة
 
 # The hint on the button that goes back to the section read before.
 help-back = رجوع
@@ -38,7 +38,7 @@ help-sections =
 # The name of a page's first section in the list down the side, the words before its first heading.
 help-overview = نظرة عامة
 # What the list of a page's sections is called, down the side of the page, to a screen reader.
-help-in-this-page = في هذه الصفحة
+help-in-this-page = الأقسام
 # The heading over the answers to a search, down the side.
 help-answers = الإجابات
 # A picture shown as its caption. $caption is the words under the picture.
@@ -48,9 +48,9 @@ help-picture = صورة: { $caption }
 help-expert = مزيد من التفاصيل للخبراء
 
 # The tip of that button while the area is shut, and while it is open.
-help-expert-open = إظهار التفاصيل للخبراء
+help-expert-open = إظهار
 
-help-expert-shut = إخفاء التفاصيل للخبراء
+help-expert-shut = إخفاء
 
 # The tip of the round button that brings back the whole of Help after a More opened one answer.
 help-all = كل المساعدة

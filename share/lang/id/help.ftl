@@ -5,7 +5,7 @@
 help-title = Bantuan
 
 # The hint in the search box, and what it is called to a screen reader.
-help-search = Cari atau ajukan pertanyaan
+help-search = Cari di Bantuan
 
 # The hint on the button that goes back to the section read before.
 help-back = Kembali
@@ -35,7 +35,7 @@ help-sections =
 # The name of a page's first section in the list down the side, the words before its first heading.
 help-overview = Ringkasan
 # What the list of a page's sections is called, down the side of the page, to a screen reader.
-help-in-this-page = Di halaman ini
+help-in-this-page = Bagian
 # The heading over the answers to a search, down the side.
 help-answers = Jawaban
 # A picture shown as its caption. $caption is the words under the picture.
@@ -45,9 +45,9 @@ help-picture = Gambar: { $caption }
 help-expert = Keterangan lebih rinci untuk ahli
 
 # The tip of that button while the area is shut, and while it is open.
-help-expert-open = Tampilkan keterangan untuk ahli
+help-expert-open = Tampilkan
 
-help-expert-shut = Sembunyikan keterangan untuk ahli
+help-expert-shut = Sembunyikan
 
 # The tip of the round button that brings back the whole of Help after a More opened one answer.
 help-all = Semua Bantuan

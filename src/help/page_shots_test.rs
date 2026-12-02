@@ -20,7 +20,7 @@ const ERRORS: [(&str, &str); 8] = [
 fn errors_picture(error: &str) -> tiny_skia::Pixmap {
     use crate::toolkit::lang::{english, with_catalogue, Bundle, Catalogue};
     with_catalogue(Catalogue::new(Bundle::from_files("en", &[]), english()), || {
-        let help = Helper::new(pages::all(), "", error);
+        let help = Helper::new(pages::all(false), "", error);
         let mut ui = Ui::new(help.view(), Theme::new(false, "#fbc711"));
         let w = SIZE.0;
         let h = (ui.natural_height(w as f32).ceil() as u32).clamp(SIZE.1, 1500);
@@ -55,7 +55,7 @@ fn shoot_help_for_errors() {
 #[ignore = "makes pictures of Help's front page, a page being read and a search"]
 fn shoot_help_screens() {
     let shot = |name: &str, address: &str, typed: &str| {
-        let mut help = Helper::new(pages::all(), address, "");
+        let mut help = Helper::new(pages::all(false), address, "");
         if !typed.is_empty() {
             help.update(Msg::Typed(typed.into()));
         }
@@ -67,7 +67,7 @@ fn shoot_help_screens() {
         pix.save_png(out.join(format!("screen-{name}.png"))).unwrap();
     };
     shot("home", "", "");
-    let mut help = Helper::new(pages::all(), "", "");
+    let mut help = Helper::new(pages::all(false), "", "");
     help.update(Msg::Go("getting-started".into(), None));
     let mut ui = Ui::new(help.view(), Theme::new(false, "#fbc711"));
     let mut pix = tiny_skia::Pixmap::new(SIZE.0, SIZE.1).unwrap();

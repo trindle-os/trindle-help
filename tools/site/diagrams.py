@@ -110,17 +110,19 @@ def app_folder():
 
 
 def lock_flow():
-    s = Svg(560, "How the lock screen lets you back in", "The screen locks. You type your password or PIN, or tap yes on your phone if Pocketkey is on. The screen opens. Notifications wait until then.")
+    s = Svg(580, "How the lock screen lets you back in", "The screen locks. You type your password or PIN, touch the reader with a saved finger if the computer has one, or tap yes on your phone if Pocketkey is on. The screen opens. Notifications wait until then.")
     s.box(60, 20, 360, 56, ["The screen locks"], size=19, weight="700")
     s.arrow(240, 76, 240, 108)
     s.box(60, 110, 360, 76, ["It shows only the time,", "the date and a password box"], fill=CARD2)
     s.arrow(240, 186, 240, 218)
-    s.box(20, 220, 210, 96, ["Type your", "password or", "four-digit PIN"], fill=CARD)
-    s.box(250, 220, 210, 96, ["Or tap yes on", "your phone", "(Pocketkey, if on)"], fill=CARD, dash=True)
-    s.arrow(125, 316, 200, 350)
-    s.arrow(355, 316, 280, 350)
-    s.box(60, 352, 360, 56, ["The screen opens"], fill=CARD2, stroke=ACCENT, weight="700", size=19)
-    s.box(40, 440, 400, 94, ["While it is locked, no notification", "shows, not even its words.", "They wait for you in the ring."], fill=CARD, size=17)
+    s.box(16, 220, 140, 118, ["Type your", "password or", "four-digit PIN"], fill=CARD)
+    s.box(170, 220, 140, 118, ["Or touch the", "reader with a", "saved finger", "(if fitted)"], fill=CARD, dash=True)
+    s.box(324, 220, 140, 118, ["Or tap yes", "on your phone", "(Pocketkey,", "if on)"], fill=CARD, dash=True)
+    s.arrow(86, 338, 190, 372)
+    s.arrow(240, 338, 240, 372)
+    s.arrow(394, 338, 290, 372)
+    s.box(60, 374, 360, 56, ["The screen opens"], fill=CARD2, stroke=ACCENT, weight="700", size=19)
+    s.box(40, 462, 400, 94, ["While it is locked, no notification", "shows, not even its words.", "They wait until it opens."], fill=CARD, size=17)
     s.save("lock-flow.svg")
 
 
@@ -175,8 +177,8 @@ def drives_password():
 
 
 def flow_two():
-    s = Svg(470, "How Flow is meant to work", "Two computers side by side. The pointer leaves the right edge of the first screen and appears on the left edge of the second. The keyboard and the clipboard follow. This is the plan: Flow is not built yet.")
-    s.text(240, 30, "The plan: Flow is not built yet", 18, ACCENT, weight="700")
+    s = Svg(470, "How Flow works", "Two computers side by side. The pointer leaves the right edge of the first screen and appears on the left edge of the second. The keyboard and the clipboard follow.")
+    s.text(240, 30, "How Flow works", 18, ACCENT, weight="700")
     s.box(20, 56, 190, 130, ["Computer A", "keyboard and mouse", "are here"], fill=CARD)
     s.box(270, 56, 190, 130, ["Computer B", "no keyboard", "or mouse of its own"], fill=CARD)
     s.arrow(210, 120, 268, 120, ACCENT)
@@ -188,14 +190,13 @@ def flow_two():
 
 
 def flow_allow():
-    s = Svg(470, "What Flow may and may not do", "Flow may control your keyboard, mouse and clipboard once you allow it. It cannot see your screen or your other windows. You can take it back in three ways.")
-    s.text(240, 30, "The plan: Flow is not built yet", 18, ACCENT, weight="700")
+    s = Svg(402, "What Flow may and may not do", "Flow may control your keyboard, mouse and clipboard once you allow it. It cannot see your screen or your other windows. You can get your mouse and keyboard back in two ways.")
+    s.text(240, 30, "What Flow may and may not do", 18, ACCENT, weight="700")
     s.box(20, 52, 210, 110, ["Flow may,", "once you allow it:", "use your keyboard,", "mouse and clipboard"], fill=CARD)
     s.box(250, 52, 210, 110, ["Flow cannot,", "even when allowed:", "see your screen or", "your other windows"], fill=CARD, dash=True)
-    s.text(240, 206, "You can always take it back", 19, ACCENT, weight="700")
-    s.box(20, 224, 440, 56, ["A mark in every screen's corner names Flow"], fill=CARD2)
-    s.box(20, 292, 440, 56, ["Locking the screen hands them back"], fill=CARD2)
-    s.box(20, 360, 440, 70, ["Hold Ctrl, Alt and Shift for a second"], fill=CARD2, stroke=ACCENT)
+    s.text(240, 206, "You can always get your mouse and keyboard back", 17, ACCENT, weight="700")
+    s.box(20, 224, 440, 56, ["Lock the screen to get them back"], fill=CARD2)
+    s.box(20, 292, 440, 70, ["Hold Ctrl, Alt and Shift for a second"], fill=CARD2, stroke=ACCENT)
     s.save("flow-allow.svg")
 
 
@@ -230,7 +231,7 @@ def installer_questions():
 
 
 def help_path():
-    s = Svg(560, "What to do when something goes wrong", "Read the label that Trindle shows where you are working. If that does not help, look on the Troubleshooting page. If you are still stuck, write a report.")
+    s = Svg(560, "What to do if there is a problem", "Read the label that Trindle shows where you are working. If that does not help, look on the Troubleshooting page. If you are still stuck, write a report.")
     steps = [("1", "Read the label", "It says why, right where you work"), ("2", "Look at Troubleshooting", "The common problems and fixes"),
              ("3", "Still stuck? Write a report", "Report a problem, in the ring")]
     for i, (n, a, b) in enumerate(steps):

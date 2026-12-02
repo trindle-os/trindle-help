@@ -5,7 +5,7 @@
 help-title = সাহায্য
 
 # The hint in the search box, and what it is called to a screen reader.
-help-search = খুঁজুন বা প্রশ্ন করুন
+help-search = সহায়তায় খুঁজুন
 
 # The hint on the button that goes back to the section read before.
 help-back = পেছনে
@@ -35,7 +35,7 @@ help-sections =
 # The name of a page's first section in the list down the side, the words before its first heading.
 help-overview = সারসংক্ষেপ
 # What the list of a page's sections is called, down the side of the page, to a screen reader.
-help-in-this-page = এই পাতায়
+help-in-this-page = অংশসমূহ
 # The heading over the answers to a search, down the side.
 help-answers = উত্তর
 # A picture shown as its caption. $caption is the words under the picture.
@@ -45,9 +45,9 @@ help-picture = ছবি: { $caption }
 help-expert = বিশেষজ্ঞদের জন্য আরও বিস্তারিত
 
 # The tip of that button while the area is shut, and while it is open.
-help-expert-open = বিশেষজ্ঞদের জন্য বিস্তারিত দেখান
+help-expert-open = দেখান
 
-help-expert-shut = বিশেষজ্ঞদের জন্য বিস্তারিত লুকান
+help-expert-shut = লুকান
 
 # The tip of the round button that brings back the whole of Help after a More opened one answer.
 help-all = পুরো সাহায্য

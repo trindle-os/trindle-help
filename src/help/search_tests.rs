@@ -302,3 +302,18 @@ fn building_and_asking_over_2000_sections_is_quick() {
     assert!(build < Duration::from_millis(1000) * slack, "build {build:?}");
     assert!(ask < Duration::from_millis(250) * slack, "query {ask:?}");
 }
+
+#[test]
+fn search_finds_sections_and_never_makes_up_words() {
+    let pages = fixture();
+    let index = Index::build(&pages);
+    let queries = ["wallpapr", "blutooth headphones", "changing wallpapers", "printers", "wireless", "network drive", "how do i see two folders", "NFS", "zzzzqqq", "a", "the the the"];
+    for q in queries.iter().copied().chain(QUESTIONS.iter().map(|(q, _)| *q)) {
+        for h in index.query(q, 5) {
+            let section = pages.iter().filter(|p| p.id == h.page).flat_map(|p| &p.sections).find(|s| s.id == h.section)
+                .unwrap_or_else(|| panic!("{q}: a hit names a section that does not exist: {}#{}", h.page, h.section));
+            let body = h.snippet.trim_end_matches('\u{2026}');
+            assert!(section.text.contains(body), "{q}: the snippet is not in the section: {}", h.snippet);
+        }
+    }
+}

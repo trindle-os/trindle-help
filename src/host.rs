@@ -10,6 +10,11 @@ fn setting(key: &str) -> String {
     read_env(&trindle_conf()).get(key).cloned().unwrap_or_default()
 }
 
+/// Whether the desktop has the bar, as `ring_style` in the settings file says; asked again whenever the file changes.
+pub fn bar_chosen() -> bool {
+    crate::help::pages::bar_chosen(&setting("ring_style"))
+}
+
 fn reader_on() -> bool {
     std::fs::read_to_string(home().join(".local/state/trindle/own-helpers")).is_ok_and(|t| t.lines().any(|l| l.trim() == "screen-reader"))
 }

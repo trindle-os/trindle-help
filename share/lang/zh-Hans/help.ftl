@@ -5,7 +5,7 @@
 help-title = 帮助
 
 # The hint in the search box, and what it is called to a screen reader.
-help-search = 搜索或提问
+help-search = 搜索帮助
 
 # The hint on the button that goes back to the section read before.
 help-back = 返回
@@ -35,7 +35,7 @@ help-sections =
 # The name of a page's first section in the list down the side, the words before its first heading.
 help-overview = 概览
 # What the list of a page's sections is called, down the side of the page, to a screen reader.
-help-in-this-page = 本页内容
+help-in-this-page = 章节
 # The heading over the answers to a search, down the side.
 help-answers = 答案
 # A picture shown as its caption. $caption is the words under the picture.
@@ -45,9 +45,9 @@ help-picture = 图片：{ $caption }
 help-expert = 供专家查看的更多细节
 
 # The tip of that button while the area is shut, and while it is open.
-help-expert-open = 显示供专家查看的细节
+help-expert-open = 显示
 
-help-expert-shut = 隐藏供专家查看的细节
+help-expert-shut = 隐藏
 
 
 # The tip of the round button that brings back the whole of Help after a More opened one answer.

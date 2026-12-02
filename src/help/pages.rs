@@ -91,15 +91,45 @@ pub struct Doc {
     pub parts: Vec<Part>,
 }
 
-/// All the pages, in reading order.
-pub fn all() -> Vec<Doc> {
-    parse_all(DATA)
+/// The lines that start and end the words for one desktop in a page: from `<!-- ring -->` the ring's words, from
+/// `<!-- bar -->` the bar's, to `<!-- both -->`, after which every line is for both.
+const FOR_RING: &str = "<!-- ring -->";
+const FOR_BAR: &str = "<!-- bar -->";
+const FOR_BOTH: &str = "<!-- both -->";
+
+/// The page's text as the desktop that is chosen reads it: the marker lines gone, and the words for the other desktop.
+pub fn choose(text: &str, bar: bool) -> String {
+    let mut side: Option<bool> = None;
+    let mut out = String::with_capacity(text.len());
+    for line in text.lines() {
+        match line.trim() {
+            FOR_RING => side = Some(false),
+            FOR_BAR => side = Some(true),
+            FOR_BOTH => side = None,
+            _ if side.is_none_or(|s| s == bar) => {
+                out.push_str(line);
+                out.push('\n');
+            }
+            _ => {}
+        }
+    }
+    out
 }
 
-pub fn parse_all(data: &str) -> Vec<Doc> {
+/// Whether the setting `ring_style` says the bar; anything else, or nothing, is the ring.
+pub fn bar_chosen(setting: &str) -> bool {
+    setting == "bar"
+}
+
+/// All the pages, in reading order, with the words for the ring or for the bar.
+pub fn all(bar: bool) -> Vec<Doc> {
+    parse_all(DATA, bar)
+}
+
+pub fn parse_all(data: &str, bar: bool) -> Vec<Doc> {
     let mut docs: Vec<Doc> = data.split('\u{1e}').filter(|c| !c.trim().is_empty()).filter_map(|chunk| {
         let (id, text) = chunk.split_once('\n')?;
-        Some(parse_page(id.trim(), text))
+        Some(parse_page(id.trim(), &choose(text, bar)))
     }).collect();
     docs.sort_by(|a, b| (a.order, &a.id).cmp(&(b.order, &b.id)));
     docs

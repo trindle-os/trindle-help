@@ -52,15 +52,19 @@ Two kinds, and each is said in its caption.
 - **Real windows**, drawn without a screen by the programs' own picture tests (never on a real screen). Help's own are in this repository (`shoot_help_for_errors`, run with `--ignored` and `TRINDLE_SHOTS` naming a folder). The pictures of other programs' screens are made by those programs' own tests in the Trindle repository, run with `--ignored` and `TRINDLE_SHOTS` (or `SITE_SHOTS`, for the ring) naming a folder, and copied here: `shoot_every_apps_page` (Apps), `shoot_ring_pages` (the ring), `shoot_every_page` (Settings), `shoot_the_window` in `disks` (Drives), `shoot_the_report_window` and `shoot_a_found_word_that_is_selected` (Text). Copy the ones you want into `site/content/img/`.
 - **Diagrams**, drawn as SVG by `python3 tools/site/diagrams.py` (it rewrites every `site/content/img/*.svg`). They are narrow (480 wide) so the words stay readable on a phone, use the site's dark colours, and each has a title and description inside it. Use a diagram, and say so in the caption, where a window cannot be pictured without a screen (the lock screen, which the compositor draws) or does not exist yet (Flow). Never fake a screenshot.
 
-Use a picture in a page like this. The alt text says what the picture shows, and the caption starts with "What you will see":
+Use a picture in a page like this. The alt text says what the picture shows, and the caption starts with "What the picture shows":
 
 ```
-![What the picture shows, in a sentence.](img/name.png "What you will see: one short line.")
+![What the picture shows, in a sentence.](img/name.png "What the picture shows: one short line.")
 ```
 
 ## Writing for the pages
 
-The help is for a person who is not technical. Short sentences, everyday words, one idea to a paragraph, steps as numbered lists, and a one-line explanation of any word that needs one (add it to the Glossary). `--check` holds this: it fails a page with more than 300 words in a row without a picture or diagram, a page that talks of a screen but has no picture, a caption that does not start with "What you will see", and a sentence over 30 words. It prints the numbers for every page. Write about 250 words or fewer between pictures.
+The help is for a person who is not technical. Short sentences, everyday words, one idea to a paragraph, steps as numbered lists, and a one-line explanation of any word that needs one (add it to the Glossary). `--check` holds this: it fails a page with more than 300 words in a row without a picture or diagram, a page that talks of a screen but has no picture, a caption that does not start with "What the picture shows", and a sentence over 30 words. It prints the numbers for every page. Write about 250 words or fewer between pictures.
+
+## The ring and the bar
+
+A person's desktop has the ring or the bar (`ring_style=bar` in the settings file means the bar, anything else the ring). Help reads the pages with the words of the one the desktop has, and again when the settings file changes. A line `<!-- ring -->` starts the ring's words, `<!-- bar -->` the bar's, and `<!-- both -->` ends them: the text between is for that desktop only, and everything outside is for both. Any sentence, step, heading, link or picture that names the ring gets a bar version, or none. The page `ring.md` keeps its address and becomes the bar page. The website shows the ring. `src/help/bar_tests.rs` holds every page to it: neither desktop's words name the other, apart from a short list with its reasons.
 
 ## Cloudflare Pages
 

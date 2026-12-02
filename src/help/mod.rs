@@ -20,6 +20,7 @@ use crate::toolkit::widget::{button, card, column, entry, even_grid, heading, ic
 use crate::toolkit::window::{Display, Kind};
 
 use trindle_help::{clean, errors};
+use crate::host;
 pub mod pages;
 mod search;
 mod svg;
@@ -156,6 +157,9 @@ struct Helper {
     opened_at: (usize, usize),
     copy: Option<String>,
     events: Option<Loop>,
+    /// Whether the pages are read with the bar's words, and the watch on the settings file that keeps it so.
+    bar: bool,
+    style_watch: Option<crate::toolkit::watch::Live>,
     /// The pictures of the section being read, drawn from the file the first time they show and let go of on turning to another section; None for one that would not read.
     seen: RefCell<HashMap<String, Option<Rc<image::DynamicImage>>>>,
 }
@@ -178,6 +182,8 @@ impl Helper {
             error: None,
             copy: None,
             events: None,
+            bar: false,
+            style_watch: None,
             seen: RefCell::new(HashMap::new()),
         };
         helper.aim(address, error);
@@ -213,6 +219,27 @@ impl Helper {
         self.shelf = !self.focus;
         self.opened_at = (opened.page, opened.part);
         self.error = (!error.is_empty()).then_some(error);
+    }
+
+    /// Reads the pages again with the words of the desktop that is chosen now, keeping the person's place when the
+    /// section is in both, and going to the page's top when it is not.
+    fn restyle(&mut self, bar: bool) {
+        if bar == self.bar {
+            return;
+        }
+        let ids = |h: &Helper, at: (usize, usize)| h.docs.get(at.0).map(|d| (d.id.clone(), d.parts.get(at.1).map(|p| p.id.clone())));
+        let here = ids(self, self.here);
+        let opened = ids(self, self.opened_at);
+        let before: Vec<_> = self.before.iter().filter_map(|b| ids(self, *b)).collect();
+        self.bar = bar;
+        self.docs = pages::all(bar);
+        self.index = search::Index::build(&pages::for_search(&self.docs));
+        self.seen.borrow_mut().clear();
+        let place = |h: &Helper, at: Option<(String, Option<String>)>| at.and_then(|(page, part)| h.find(&page, part.as_deref()).or_else(|| h.find(&page, None)));
+        self.here = place(self, here).unwrap_or_default();
+        self.opened_at = place(self, opened).unwrap_or_default();
+        self.before = before.into_iter().filter_map(|b| place(self, Some(b))).collect();
+        self.hits = self.index.query(&self.typed, ANSWERS);
     }
 
     /// A picture of the pages, drawn from its bytes once for as long as the section stays.
@@ -559,18 +586,41 @@ pub fn main(args: Vec<String>) -> i32 {
     code.get()
 }
 
+/// Watches the settings file: whenever it, or the folder it is in, changes, `read` says again which desktop is chosen and `apply` is told.
+fn watch_style(events: &Loop, conf: &std::path::Path, read: impl Fn() -> bool + 'static, apply: impl Fn(bool) + 'static) -> Option<crate::toolkit::watch::Live> {
+    let name = conf.file_name().map(|n| n.to_owned());
+    crate::toolkit::watch::live(events, conf.parent()?, move |files, again| {
+        if again || files.iter().any(|f| f.file_name() == name.as_deref()) {
+            apply(read());
+        }
+    }).ok()
+}
+
 /// Opens the one window of Help, at the page the address leads to.
 fn window(events: &Loop, gone: &Loop, address: &str, error: &str) -> Option<Rc<Shown<Helper>>> {
     let display = Display::connect(events, { let gone = gone.clone(); move || gone.quit() })?;
-    let mut app = Helper::new(pages::all(), address, error);
+    let bar = host::bar_chosen();
+    let mut app = Helper::new(pages::all(bar), address, error);
+    app.bar = bar;
     app.events = Some(events.clone());
     let kind = Kind::Window { title: t!("help-title").into(), app_id: NAME.into() };
     let shown = Rc::new(Shown::open(events, &display, kind, SIZE, app)?);
     let ev = events.clone();
     shown.window.on_close(move || ev.quit());
+    let w = Rc::downgrade(&shown);
+    let live = watch_style(events, &trindle_toolkit::common::files::trindle_conf(), host::bar_chosen, move |bar| {
+        if let Some(shown) = w.upgrade() {
+            shown.change(|h| h.restyle(bar));
+        }
+    });
+    shown.change(|h| h.style_watch = live);
     Some(shown)
 }
 
+#[cfg(test)]
+mod bar_tests;
+#[cfg(test)]
+mod style_tests;
 #[cfg(test)]
 mod rules;
 #[cfg(test)]

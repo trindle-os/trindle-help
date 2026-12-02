@@ -1,136 +1,208 @@
 ---
 title: Quick answers
-summary: The twenty questions people ask first, each with a short answer and a link to the full page.
+summary: The questions people ask first, each with a short answer and a link to the full page.
 group: Start
 order: 20
 ---
 
 Each answer is short. The link under it goes to the full page.
 
-![The ring open on a dark screen. A clock is in the middle, small round buttons are around it, and an app is on the outer circle.](img/ring.png "What you will see: the ring. Most of the answers below start here.")
+<!-- ring -->
+![The ring open on a dark screen. A clock is in the middle, small round buttons are around it, and an app is on the outer circle.](img/ring.png "What the picture shows: the ring. Most of the answers below start here.")
+<!-- bar -->
+<!-- both -->
 
-## How do I install Trindle?
+## How to install Trindle
 
-Write the image to a USB stick and start the computer from it. You can try Trindle first. When you are ready, press Install Trindle in the ring.
+<!-- ring -->
+Write the image to a USB stick and start the computer from it. Trindle can be tried before installing. To install, press Install Trindle in the ring.
+<!-- bar -->
+Write the image to a USB stick and start the computer from it. Trindle can be tried before installing. To install, press Install Trindle in the menu.
+<!-- both -->
 
 - [Getting started](getting-started.html)
 
-## How do I open the ring?
+<!-- ring -->
+## How to open the ring
+<!-- bar -->
+## How to open the menu
+<!-- both -->
 
-Press the Super key, or double-click at the very edge of the screen. You can also double-click on the empty desktop.
+<!-- ring -->
+Press the Super key, or double-click at the very edge of the screen. Double-clicking on the empty desktop also works.
+<!-- bar -->
+Press the Super key, or press the menu button at the left end of the bar.
+<!-- both -->
 
+<!-- ring -->
 - [Opening the ring](ring.html#opening-the-ring)
+<!-- bar -->
+- [Opening the menu](ring.html#opening-the-menu)
+<!-- both -->
 
+<!-- ring -->
 ## What if the ring has gone?
+<!-- bar -->
+## What if the bar has gone?
+<!-- both -->
 
-If the ring stops working, a label appears in the middle of the screen to tell you. Press Super to start it again.
+<!-- ring -->
+If the ring stops working, a label appears in the middle of the screen to say so. Press Super to start it again.
+<!-- bar -->
+If the bar stops working, a label appears in the middle of the screen to say so. Press Super to start it again.
+<!-- both -->
 
+<!-- ring -->
 - [If the ring stops working](ring.html#if-the-ring-stops-working)
+<!-- bar -->
+- [If the bar stops working](ring.html#if-the-bar-stops-working)
+<!-- both -->
 
-## How do I switch between windows?
+## How to switch between windows
 
-Open the ring and click the window you want. Every open window is in the ring, with its name.
+<!-- ring -->
+Open the ring and click the window to switch to. Every open window is in the ring, with its name.
+<!-- bar -->
+Press the window's button on the bar. Every open window has a button, with its name.
+<!-- both -->
 
+<!-- ring -->
 - [What is in the ring](ring.html#what-is-in-the-ring)
+<!-- bar -->
+- [What is on the bar](ring.html#what-is-on-the-bar)
+<!-- both -->
 
-## How do I find and start an app?
+## How to find and start an app
 
-Click the all apps button at the bottom of the ring, or start typing any letter. Then click the app you want in the matches.
+<!-- ring -->
+Click the all apps button at the bottom of the ring, or start typing any letter. Then click the app in the matches.
+<!-- bar -->
+Press the menu button on the bar, then start typing any letter. Then click the app in the matches.
+<!-- both -->
 
 - [Finding an app](ring.html#finding-an-app)
 
-## How do I install an app?
+## How to install an app
 
+<!-- ring -->
 Open Apps from the ring and choose Discover. Press the round Install button on the app's tile.
+<!-- bar -->
+Open Apps from the bar and choose Discover. Press the round Install button on the app's tile.
+<!-- both -->
 
 - [Finding and installing an app](apps.html#finding-and-installing-an-app)
 
-## How do I remove an app?
+## How to remove an app
 
-Open Apps, choose Installed, then press Remove twice within three seconds. You can also right-click the app in the ring and choose Uninstall.
+<!-- ring -->
+Open Apps, choose Installed, then press Remove twice within three seconds. Right-clicking the app in the ring and choosing Uninstall also works.
+<!-- bar -->
+Open Apps, choose Installed, then press Remove twice within three seconds. Right-clicking the app in the menu and choosing Uninstall also works.
+<!-- both -->
 
-- [Everything you have added](apps.html#everything-you-have-added-in-one-list)
+- [Everything added, in one list](apps.html#everything-added-in-one-list)
 
-![The Installed page of Apps, with tabs across the top and an empty list.](img/apps-installed.png "What you will see: the Installed page of Apps. Every app you have added is listed here with a Remove button.")
+![The Installed page of Apps, with tabs across the top and an empty list.](img/apps-installed.png "What the picture shows: the Installed page of Apps. Every app that was added is listed here with a Remove button.")
 
 ## Why is there no web browser?
 
-Trindle starts with almost nothing installed. The Welcome lets you pick a browser and other apps, and it installs them with one click.
+Trindle starts with almost nothing installed. The Welcome offers a choice of browser and other apps, and installs them with one click.
 
 - [The first ten minutes](getting-started.html#the-first-ten-minutes)
 
-## How do I join the Wi-Fi?
+## How to join the Wi-Fi
 
-Open the ring and click the network icon in the middle. Switch Wi-Fi on, find your network and press Connect.
+<!-- ring -->
+Open the ring and click the network icon in the middle. Switch Wi-Fi on, find the network and press Connect.
+<!-- bar -->
+Open Settings from the tools on the bar and choose Network. Switch Wi-Fi on, find the network and press Connect.
+<!-- both -->
 
 - [The first ten minutes](getting-started.html#the-first-ten-minutes)
 
-## How do I change the screen size?
+## How to change the screen size
 
-Open Settings, then Display. If the change looks wrong, don't do anything. The old size comes back after fifteen seconds.
+Open Settings, then Display. If a change makes the screen unreadable, do nothing. The old size comes back after fifteen seconds.
 
 - [The pages of Settings](settings.html#the-pages)
 
-![The Ring page in Settings, with the list of pages down the left side.](img/settings.png "What you will see: Settings, with the list of pages on the left and a search box above it.")
+<!-- ring -->
+![The Ring page in Settings, with the list of pages down the left side.](img/settings.png "What the picture shows: Settings, with the list of pages on the left and a search box above it.")
+<!-- bar -->
+<!-- both -->
 
-## How do I change the look?
+## How to change the look
 
-Open Settings, then Appearance, and press a theme. This only tries it out. If you don't press Keep within 30 seconds, your old look comes back.
+Open Settings, then Appearance, and press a theme. The theme is only tried out. If Keep isn't pressed within 30 seconds, the old look comes back.
 
 - [Appearance and themes](settings.html#appearance-and-themes)
 
-## How do I lock the screen?
+## How to lock the screen
 
 Open Settings, then Power. Switch on Lock the screen in the Locking card, and choose how long Trindle waits before it locks.
 
 - [Switching it on](lock-screen.html#switching-it-on)
 
-## How do I change what a key does?
+## How to unlock with a finger
 
-Open Settings, then Keyboard and mouse. You can change any key or mouse button, and the change works everywhere.
+The computer needs a fingerprint reader. Open Settings, then Users. On the Fingerprints card, add a finger. Then the lock screen opens with a touch on the reader.
+
+- [Adding a fingerprint](settings.html#users)
+
+## How to change what a key does
+
+Open Settings, then Keyboard and mouse. Any key or mouse button can be changed, and the change works everywhere.
 
 - [Keyboard and mouse](settings.html#keyboard-and-mouse)
 
-## How do I see two folders at once?
+## How to see two folders at once
 
 Press F3 in Folders, or use the Single and Dual switch in its top bar. Each pane is a separate list.
 
 - [One pane or two](folders.html#one-pane-or-two)
 
-## How do I write or edit a plain text file?
+## How to write or edit a plain text file
 
-Open Text from the ring. If you open a plain text file in Folders, it opens in Text too.
+<!-- ring -->
+Open Text from the ring. A plain text file opened in Folders also opens in Text.
+<!-- bar -->
+Open Text from the menu. A plain text file opened in Folders also opens in Text.
+<!-- both -->
 
 - [Text](text.html)
 
 ## Why does a drive change ask for a password?
 
-Trindle asks for an administrator's password every time before it changes a drive. If you close the box, nothing changes.
+Trindle asks for an administrator's password every time before it changes a drive. If the box is closed, nothing changes.
 
 - [A password before any change](drives.html#a-password-before-any-change)
 
-![The Drives window with a made-up disk. Its parts are drawn as a bar.](img/drives.png "What you will see: the Drives window. Every change here asks for a password.")
+![The Drives window with a made-up disk. Its parts are drawn as a strip.](img/drives.png "What the picture shows: the Drives window. Every change here asks for a password.")
 
-## How do I report a problem?
+## How to report a problem
 
-Press the Report a problem button in the ring, type what went wrong, then press Show details and Save. Trindle puts a file in your Downloads folder.
+<!-- ring -->
+Press the Report a problem button in the ring, describe the problem, then press Show details and Save. Trindle puts a file in the Downloads folder.
+<!-- bar -->
+Press the Report a problem button among the tools on the bar, describe the problem, then press Show details and Save. Trindle puts a file in the Downloads folder.
+<!-- both -->
 
 - [How to make a report](report-a-problem.html#how-to-make-a-report)
 
-## Does Trindle send anything from my computer?
+## Does Trindle send anything from the computer?
 
-Only what you ask for, plus the update checks. Trindle sends a problem report only when you press Send, and you see all of it first. By default, Trindle looks for updates soon after you log in and then every few hours. Debian installs its security fixes every day, and the blocker refreshes its lists of bad sites every day. The Check for updates switch in Settings, under About this computer, stops all three.
+Trindle sends only what is asked for, plus the update checks. Trindle sends a problem report only when Send is pressed, and all of it is shown first. By default, Trindle looks for updates soon after login and then every few hours. Debian installs its security fixes every day, and the blocker refreshes its lists of bad sites every day. The Check for updates switch in Settings, under About this computer, stops all three.
 
 - [When a program crashes](report-a-problem.html#when-a-program-crashes)
 
 ## Why did Trindle refuse to do something?
 
-Trindle explains why in a label right where you are working. Read that label first.
+Trindle explains why in a label right where the work is happening. Read that label first.
 
 - [Troubleshooting](troubleshooting.html)
 
-## Where is the help when I have no internet?
+## Where to find help without internet
 
-In Settings, on the Help page. It works with the network off. Every Settings page also has a small i that opens its part of Help.
+Open Settings and go to the Help page. It works with the network off. Every Settings page also has a small i that opens its part of Help.
 
 - [Help inside Trindle](settings.html#help-inside-trindle)
