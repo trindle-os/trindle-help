@@ -8,16 +8,16 @@ description = "Help for Trindle: searchable pages, opened offline at the page a 
 repository = "https://github.com/trindle-os/trindle-help"
 
 [dependencies]
-trindle-toolkit = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "e56238b4f8c3c04c63340d85fd41f8c582953184" }
+trindle-toolkit = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "2934b00dfe3ee9ee119bf85c702028839cc326dc" }
 libc = "0.2"
 resvg = { version = "0.49", default-features = false, features = ["text", "system-fonts"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
 
 [build-dependencies]
-trindle-common = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "e56238b4f8c3c04c63340d85fd41f8c582953184" }
+trindle-common = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "2934b00dfe3ee9ee119bf85c702028839cc326dc" }
 
 [dev-dependencies]
-trindle-toolkit = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "e56238b4f8c3c04c63340d85fd41f8c582953184", features = ["testing"] }
+trindle-toolkit = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "2934b00dfe3ee9ee119bf85c702028839cc326dc", features = ["testing"] }
 tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
 
 [profile.release]
